@@ -98,7 +98,7 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
       id="simulador"
       aria-labelledby="rent-card-title"
       className={cn(
-        "rounded-3xl border border-border/60 bg-card/80 p-6 shadow-elegant backdrop-blur-sm md:p-8",
+        "rounded-3xl border border-border/60 bg-card/80 p-5 shadow-elegant backdrop-blur-sm md:p-6",
         "scroll-mt-28",
         className,
       )}
@@ -107,15 +107,15 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
         <h2 id="rent-card-title" className="text-minimal text-muted-foreground">
           {c.title}
         </h2>
-        <Calculator className="h-5 w-5 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
+        <Calculator className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
       </div>
-      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{c.assumption}</p>
+      <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">{c.assumption}</p>
 
       <div
         role="radiogroup"
         aria-label={c.grain}
         onKeyDown={onGrainKey}
-        className="mt-5 grid grid-cols-3 gap-1 rounded-full border border-border/70 bg-foreground/[0.04] p-1"
+        className="mt-4 grid grid-cols-3 gap-1 rounded-full border border-border/70 bg-foreground/[0.04] p-0.5"
       >
         {CARD_GRAINS.map((g) => (
           <button
@@ -127,7 +127,7 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
             data-grain={g}
             onClick={() => setGrain(g)}
             className={cn(
-              "h-9 rounded-full text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "h-7 rounded-full text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               g === grain ? "bg-foreground font-medium text-background" : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -135,14 +135,13 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
           </button>
         ))}
       </div>
-      <p className="mt-2 text-[11px] text-muted-foreground">{c.grainHint}</p>
 
-      <div className="mt-6 flex items-center justify-between gap-4">
-        <span id="rent-card-price-label" className="text-sm text-muted-foreground">
+      <div className="mt-4 flex items-center justify-between gap-4">
+        <span id="rent-card-price-label" className="text-xs text-muted-foreground">
           {label}
         </span>
         <div className="flex items-center gap-1">
-          <span className="text-lg font-semibold" aria-hidden="true">
+          <span className="text-base font-semibold" aria-hidden="true">
             USD
           </span>
           <NumberField
@@ -154,12 +153,12 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
             onCommit={(v) => setPrice(v > 0 ? v : null, true)}
             locale={locale}
             maxDigits={2}
-            className="w-28"
-            inputClassName="h-9 rounded-lg border-transparent bg-transparent px-2 text-right text-lg font-semibold hover:border-border/70"
+            className="w-24"
+            inputClassName="h-8 rounded-lg border-transparent bg-transparent px-2 text-right text-base font-semibold hover:border-border/70"
           />
         </div>
       </div>
-      <div className="mt-2">
+      <div className="mt-1">
         <PremiumSlider
           value={price ?? slider.min}
           min={slider.min}
@@ -169,24 +168,25 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
           label={label}
           valueText={price === null ? undefined : fmtUsd(price, locale, 2)}
           disabled={!isSoy && reference <= 0}
+          slim
         />
       </div>
       {(isSoy || reference > 0) && (
-        <div className="mt-2 flex justify-between text-sm text-muted-foreground">
+        <div className="mt-1 flex justify-between text-xs text-muted-foreground">
           <span>{fmtUsd(slider.min, locale, isSoy ? 0 : 2)}</span>
           <span>{fmtUsd(slider.max, locale, isSoy ? 0 : 2)}</span>
         </div>
       )}
       {price === null && (
-        <p role="status" className="mt-3 text-xs leading-relaxed text-muted-foreground">
+        <p role="status" className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
           {fill(c.noPrice, { grain: grainName })}
         </p>
       )}
 
       <NumberField
-        className="mt-6"
-        inputClassName="h-14 rounded-2xl text-lg"
-        label={<span className="text-sm">{c.acquisition}</span>}
+        className="mt-4"
+        inputClassName="h-11 rounded-xl text-base"
+        label={<span className="text-xs">{c.acquisition}</span>}
         value={acquisition}
         onCommit={setAcquisition}
         locale={locale}
@@ -194,15 +194,15 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
         error={acquisitionError}
       />
 
-      <div className="my-6 h-px bg-border/60" />
+      <div className="my-4 h-px bg-border/60" />
 
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-6" aria-live="polite">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-4" aria-live="polite">
         {metrics.map((m) => (
           <div key={m.label}>
-            <dt className="text-sm leading-snug text-muted-foreground">{m.label}</dt>
+            <dt className="text-xs leading-snug text-muted-foreground">{m.label}</dt>
             <dd
               className={cn(
-                "mt-1.5 text-2xl font-semibold tabular-nums tracking-tight md:text-[1.7rem]",
+                "mt-1 text-xl font-semibold tabular-nums tracking-tight",
                 m.accent && "text-emerald-500",
               )}
             >
@@ -216,9 +216,9 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
         type="button"
         onClick={reset}
         disabled={isDefault}
-        className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-border/70 text-sm font-medium transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default disabled:opacity-60 disabled:hover:bg-transparent"
+        className="mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-full border border-border/70 text-xs font-medium transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default disabled:opacity-60 disabled:hover:bg-transparent"
       >
-        <RotateCcw className="h-4 w-4" aria-hidden="true" />
+        <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
         {c.reset}
       </button>
 
@@ -226,14 +226,14 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
         <button
           type="button"
           onClick={() => onOpenFull(input)}
-          className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="mt-2 inline-flex h-9 w-full items-center justify-center gap-2 rounded-full bg-foreground text-xs font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           {c.openFull}
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       )}
 
-      <p className="mt-5 text-[11px] leading-relaxed text-muted-foreground">{c.disclaimer}</p>
+      <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">{c.disclaimer}</p>
     </section>
   );
 }
