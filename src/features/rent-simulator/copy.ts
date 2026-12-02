@@ -15,10 +15,9 @@ const es = {
   card: {
     title: "Simulador de rentabilidad rural",
     assumption:
-      "Ejemplo ilustrativo: campo de 1.000 ha (670 ha agrícolas y 330 ha de monte) arrendado por 3 años con canon creciente.",
+      "Ejemplo ilustrativo: campo de 1.000 ha (670 agrícolas y 330 de monte) por 3 años, con el canon en el grano elegido.",
     priceLabel: "Cotización de {grain} por tonelada",
     grain: "Grano de referencia",
-    grainHint: "El canon se expresa en el grano elegido.",
     noPrice:
       "Ingresá la cotización de {grain} por tonelada para ver los resultados. Todavía no hay una cotización de pizarra automática conectada.",
     acquisition: "Valor de adquisición del campo (USD)",
@@ -269,10 +268,9 @@ const en: Copy = {
   card: {
     title: "Rural yield simulator",
     assumption:
-      "Illustrative example: a 1,000 ha property (670 ha cropland and 330 ha of woodland) leased for 3 years with a rising rent.",
+      "Illustrative example: a 1,000 ha property (670 cropland, 330 woodland) for 3 years, with the rent paid in the chosen grain.",
     priceLabel: "Price of {grain} per tonne",
     grain: "Reference grain",
-    grainHint: "The rent is expressed in the chosen grain.",
     noPrice:
       "Enter the price of {grain} per tonne to see the results. No automatic pizarra price feed is connected yet.",
     acquisition: "Property purchase price (USD)",
@@ -518,10 +516,9 @@ const pt: Copy = {
   card: {
     title: "Simulador de rentabilidade rural",
     assumption:
-      "Exemplo ilustrativo: propriedade de 1.000 ha (670 ha agrícolas e 330 ha de mata) arrendada por 3 anos com aluguel crescente.",
+      "Exemplo ilustrativo: propriedade de 1.000 ha (670 agrícolas e 330 de mata) por 3 anos, com o aluguel no grão escolhido.",
     priceLabel: "Cotação de {grain} por tonelada",
     grain: "Grão de referência",
-    grainHint: "O aluguel é expresso no grão escolhido.",
     noPrice:
       "Informe a cotação de {grain} por tonelada para ver os resultados. Ainda não há uma cotação de pizarra automática conectada.",
     acquisition: "Valor de aquisição da propriedade (USD)",

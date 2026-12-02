@@ -13,6 +13,8 @@ interface PremiumSliderProps {
   valueText?: string;
   className?: string;
   compact?: boolean;
+  /** Versión más baja, para espacios reducidos. */
+  slim?: boolean;
   disabled?: boolean;
 }
 
@@ -20,11 +22,11 @@ interface PremiumSliderProps {
  * Control deslizante de pista ancha y perilla neutra: toma los colores del tema (en oscuro
  * la perilla es blanca; en claro, negra). Se maneja con teclado: flechas, Inicio, Fin y Re Pág / Av Pág.
  */
-export function PremiumSlider({ value, min, max, step, onChange, label, valueText, className, compact, disabled }: PremiumSliderProps) {
+export function PremiumSlider({ value, min, max, step, onChange, label, valueText, className, compact, slim, disabled }: PremiumSliderProps) {
   const clamped = Math.min(max, Math.max(min, value));
   return (
     <SliderPrimitive.Root
-      className={cn("relative flex w-full touch-none select-none items-center", compact ? "h-9" : "h-11", className)}
+      className={cn("relative flex w-full touch-none select-none items-center", slim ? "h-7" : compact ? "h-9" : "h-11", className)}
       value={[clamped]}
       min={min}
       max={max}
@@ -33,7 +35,7 @@ export function PremiumSlider({ value, min, max, step, onChange, label, valueTex
       onValueChange={([v]) => onChange(v)}
     >
       <SliderPrimitive.Track
-        className={cn("relative w-full grow overflow-hidden rounded-full bg-foreground/10", compact ? "h-9" : "h-11")}
+        className={cn("relative w-full grow overflow-hidden rounded-full bg-foreground/10", slim ? "h-7" : compact ? "h-9" : "h-11")}
       >
         <SliderPrimitive.Range className="absolute h-full bg-foreground/[0.08]" />
       </SliderPrimitive.Track>
@@ -44,7 +46,7 @@ export function PremiumSlider({ value, min, max, step, onChange, label, valueTex
           "block rounded-full bg-foreground shadow-lg ring-offset-background transition-transform",
           "hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-95",
           "disabled:pointer-events-none disabled:opacity-50",
-          compact ? "h-7 w-7" : "h-9 w-9",
+          slim ? "h-5 w-5" : compact ? "h-7 w-7" : "h-9 w-9",
         )}
       />
     </SliderPrimitive.Root>
