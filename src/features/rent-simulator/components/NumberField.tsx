@@ -18,6 +18,8 @@ interface NumberFieldProps {
   blank?: boolean;
   placeholder?: string;
   disabled?: boolean;
+  /** Etiqueta a la izquierda y campo a la derecha, en una sola fila (ocupa menos alto). */
+  inline?: boolean;
   className?: string;
   inputClassName?: string;
   /** Texto auxiliar que lee el lector de pantalla además de la etiqueta. */
@@ -41,6 +43,7 @@ export function NumberField({
   blank,
   placeholder,
   disabled,
+  inline,
   className,
   inputClassName,
   describedBy,
@@ -65,10 +68,11 @@ export function NumberField({
 
   return (
     <div className={cn("space-y-1.5", className)}>
-      <label htmlFor={id} className="block text-xs text-muted-foreground">
+      <div className={cn(inline ? "flex items-center justify-between gap-3" : "space-y-1.5")}>
+      <label htmlFor={id} className={cn("text-xs text-muted-foreground", inline ? "shrink-0" : "block")}>
         {label}
       </label>
-      <div className="relative">
+      <div className={cn("relative", inline && "w-32 shrink-0")}>
         <input
           id={id}
           type="text"
@@ -109,6 +113,7 @@ export function NumberField({
             {suffix}
           </span>
         )}
+      </div>
       </div>
       {error && (
         <p id={errId} className="text-xs text-destructive">

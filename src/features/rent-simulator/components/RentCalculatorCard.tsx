@@ -98,24 +98,23 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
       id="simulador"
       aria-labelledby="rent-card-title"
       className={cn(
-        "rounded-3xl border border-border/60 bg-card/80 p-5 shadow-elegant backdrop-blur-sm md:p-6",
+        "rounded-3xl border border-border/60 bg-card/80 p-4 shadow-elegant backdrop-blur-sm",
         "scroll-mt-28",
         className,
       )}
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-center justify-between gap-3">
         <h2 id="rent-card-title" className="text-minimal text-muted-foreground">
           {c.title}
         </h2>
         <Calculator className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
       </div>
-      <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">{c.assumption}</p>
 
       <div
         role="radiogroup"
         aria-label={c.grain}
         onKeyDown={onGrainKey}
-        className="mt-4 grid grid-cols-3 gap-1 rounded-full border border-border/70 bg-foreground/[0.04] p-0.5"
+        className="mt-3 grid grid-cols-3 gap-1 rounded-full border border-border/70 bg-foreground/[0.04] p-0.5"
       >
         {CARD_GRAINS.map((g) => (
           <button
@@ -136,7 +135,7 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
         ))}
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-4">
+      <div className="mt-3 flex items-center justify-between gap-3">
         <span id="rent-card-price-label" className="text-xs text-muted-foreground">
           {label}
         </span>
@@ -153,12 +152,12 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
             onCommit={(v) => setPrice(v > 0 ? v : null, true)}
             locale={locale}
             maxDigits={2}
-            className="w-24"
+            className="w-20"
             inputClassName="h-8 rounded-lg border-transparent bg-transparent px-2 text-right text-base font-semibold hover:border-border/70"
           />
         </div>
       </div>
-      <div className="mt-1">
+      <div className="mt-0.5">
         <PremiumSlider
           value={price ?? slider.min}
           min={slider.min}
@@ -172,20 +171,21 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
         />
       </div>
       {(isSoy || reference > 0) && (
-        <div className="mt-1 flex justify-between text-xs text-muted-foreground">
+        <div className="mt-0.5 flex justify-between text-[10px] text-muted-foreground">
           <span>{fmtUsd(slider.min, locale, isSoy ? 0 : 2)}</span>
           <span>{fmtUsd(slider.max, locale, isSoy ? 0 : 2)}</span>
         </div>
       )}
       {price === null && (
-        <p role="status" className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+        <p role="status" className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
           {fill(c.noPrice, { grain: grainName })}
         </p>
       )}
 
       <NumberField
-        className="mt-4"
-        inputClassName="h-11 rounded-xl text-base"
+        className="mt-3"
+        inline
+        inputClassName="h-9 rounded-xl px-3 text-right text-sm"
         label={<span className="text-xs">{c.acquisition}</span>}
         value={acquisition}
         onCommit={setAcquisition}
@@ -194,15 +194,15 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
         error={acquisitionError}
       />
 
-      <div className="my-4 h-px bg-border/60" />
+      <div className="my-2.5 h-px bg-border/60" />
 
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-4" aria-live="polite">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5" aria-live="polite">
         {metrics.map((m) => (
           <div key={m.label}>
             <dt className="text-xs leading-snug text-muted-foreground">{m.label}</dt>
             <dd
               className={cn(
-                "mt-1 text-xl font-semibold tabular-nums tracking-tight",
+                "mt-0.5 text-lg font-semibold tabular-nums tracking-tight",
                 m.accent && "text-emerald-500",
               )}
             >
@@ -212,28 +212,32 @@ export function RentCalculatorCard({ className, onOpenFull }: RentCalculatorCard
         ))}
       </dl>
 
-      <button
-        type="button"
-        onClick={reset}
-        disabled={isDefault}
-        className="mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-full border border-border/70 text-xs font-medium transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default disabled:opacity-60 disabled:hover:bg-transparent"
-      >
-        <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-        {c.reset}
-      </button>
-
-      {onOpenFull && (
+      <div className="mt-3 flex items-center gap-2">
         <button
           type="button"
-          onClick={() => onOpenFull(input)}
-          className="mt-2 inline-flex h-9 w-full items-center justify-center gap-2 rounded-full bg-foreground text-xs font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          onClick={reset}
+          disabled={isDefault}
+          aria-label={c.reset}
+          title={c.reset}
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
         >
-          {c.openFull}
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
-      )}
+        {onOpenFull && (
+          <button
+            type="button"
+            onClick={() => onOpenFull(input)}
+            className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-full bg-foreground text-xs font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            {c.openFull}
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        )}
+      </div>
 
-      <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">{c.disclaimer}</p>
+      <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">
+        {c.assumption} {c.disclaimer}
+      </p>
     </section>
   );
 }
