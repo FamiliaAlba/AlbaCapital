@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Layers, Shield, Coins, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import StepCard from "@/components/StepCard";
+import RentSimulatorHero from "@/features/rent-simulator/RentSimulatorHero";
 
 // Landing de ALBA DIGITAL SOLUTIONS al pie de la pestaña; se carga aparte para no pesar en el resto del sitio.
 const AlbaEngine = lazy(() => import("@/features/digital-solutions/AlbaEngine"));
@@ -13,25 +14,30 @@ const Invertir = () => {
       <section className="bg-background py-12 md:py-20">
         <div className="container mx-auto px-6">
           <div className="mx-auto max-w-7xl">
-            <p className="text-minimal text-muted-foreground">INVERTIR</p>
-            <h1 className="mt-3 text-4xl md:text-6xl font-light text-architectural">
-              Capital inteligente.
-              <br />
-              Retornos reales.
-            </h1>
-            <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
-              Estructuramos vehículos de inversión inmobiliaria que combinan rigor financiero,
-              activos reales y proyecciones claras de retorno.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link to="/oportunidades">
-                  Ver oportunidades <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link to="/contact">Hablá con un asesor</Link>
-              </Button>
+            <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+              <div>
+                <p className="text-minimal text-muted-foreground">INVERTIR</p>
+                <h1 className="mt-3 text-4xl md:text-6xl font-light text-architectural">
+                  Capital inteligente.
+                  <br />
+                  Retornos reales.
+                </h1>
+                <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
+                  Estructuramos vehículos de inversión inmobiliaria que combinan rigor financiero,
+                  activos reales y proyecciones claras de retorno.
+                </p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <Button asChild size="lg">
+                    <Link to="/oportunidades">
+                      Ver oportunidades <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline">
+                    <Link to="/contact">Hablá con un asesor</Link>
+                  </Button>
+                </div>
+              </div>
+              <RentSimulatorHero />
             </div>
           </div>
         </div>
