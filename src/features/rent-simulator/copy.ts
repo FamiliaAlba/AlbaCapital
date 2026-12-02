@@ -15,12 +15,11 @@ const es = {
   card: {
     title: "Simulador de rentabilidad rural",
     assumption:
-      "Ejemplo ilustrativo: campo de 1.000 ha (670 agrícolas y 330 de monte) por 3 años, con el canon en el grano elegido.",
+      "Ejemplo ilustrativo: 1.000 ha (670 agrícolas y 330 de monte) por 3 años.",
     priceLabel: "Cotización de {grain} por tonelada",
     grain: "Grano de referencia",
-    noPrice:
-      "Ingresá la cotización de {grain} por tonelada para ver los resultados. Todavía no hay una cotización de pizarra automática conectada.",
-    acquisition: "Valor de adquisición del campo (USD)",
+    noPrice: "Ingresá la cotización de {grain} para ver los resultados.",
+    acquisition: "Valor de adquisición (USD)",
     totalRent: "Renta total en {years} años",
     roiAccum: "ROI acumulado",
     avgRent: "Renta promedio anual",
@@ -268,12 +267,11 @@ const en: Copy = {
   card: {
     title: "Rural yield simulator",
     assumption:
-      "Illustrative example: a 1,000 ha property (670 cropland, 330 woodland) for 3 years, with the rent paid in the chosen grain.",
+      "Illustrative example: 1,000 ha (670 cropland, 330 woodland) for 3 years.",
     priceLabel: "Price of {grain} per tonne",
     grain: "Reference grain",
-    noPrice:
-      "Enter the price of {grain} per tonne to see the results. No automatic pizarra price feed is connected yet.",
-    acquisition: "Property purchase price (USD)",
+    noPrice: "Enter the {grain} price to see the results.",
+    acquisition: "Purchase price (USD)",
     totalRent: "Total income over {years} years",
     roiAccum: "Cumulative ROI",
     avgRent: "Average annual income",
@@ -516,12 +514,11 @@ const pt: Copy = {
   card: {
     title: "Simulador de rentabilidade rural",
     assumption:
-      "Exemplo ilustrativo: propriedade de 1.000 ha (670 agrícolas e 330 de mata) por 3 anos, com o aluguel no grão escolhido.",
+      "Exemplo ilustrativo: 1.000 ha (670 agrícolas e 330 de mata) por 3 anos.",
     priceLabel: "Cotação de {grain} por tonelada",
     grain: "Grão de referência",
-    noPrice:
-      "Informe a cotação de {grain} por tonelada para ver os resultados. Ainda não há uma cotação de pizarra automática conectada.",
-    acquisition: "Valor de aquisição da propriedade (USD)",
+    noPrice: "Informe a cotação de {grain} para ver os resultados.",
+    acquisition: "Valor de aquisição (USD)",
     totalRent: "Receita total em {years} anos",
     roiAccum: "ROI acumulado",
     avgRent: "Receita média anual",

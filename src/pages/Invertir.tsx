@@ -14,7 +14,7 @@ const Invertir = () => {
       <section className="bg-background py-12 md:py-20">
         <div className="container mx-auto px-6">
           <div className="mx-auto max-w-7xl">
-            <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-14">
+            <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22.5rem)] lg:gap-14">
               <div>
                 <p className="text-minimal text-muted-foreground">INVERTIR</p>
                 <h1 className="mt-3 text-4xl md:text-6xl font-light text-architectural">
