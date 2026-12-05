@@ -13,9 +13,26 @@ export interface DetailSection {
   note?: string;
 }
 
+/** Imagen de la galería de una ficha (ruta del sitio, por ejemplo /oportunidades/mi-ficha/01.webp). */
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+/** Video de recorrido: se muestra con portada y controles, sin reproducción automática. */
+export interface OpportunityVideo {
+  src: string;
+  poster?: string;
+  caption?: string;
+}
+
 export interface OpportunityDetail {
   sections: DetailSection[];
   source?: string;
+  /** Opcional: las fichas que no lo traen se muestran como siempre. */
+  gallery?: GalleryImage[];
+  video?: OpportunityVideo;
 }
 
 export type OpportunityWithDetail = PublicOpportunity & { detail: OpportunityDetail | null };
