@@ -10,7 +10,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": "(?i)(facebookexternalhit|facebot|linkedinbot|twitterbot|whatsapp|telegrambot|slackbot|discordbot|pinterest|embedly|skypeuripreview)"
+          "value": ".*(facebookexternalhit|[Ff]acebot|[Ll]inked[Ii]n[Bb]ot|[Tt]witterbot|[Ww]hats[Aa]pp|[Tt]elegram[Bb]ot|[Ss]lackbot|[Dd]iscordbot|[Pp]interest|[Ee]mbedly|[Ss]kype[Uu][Rr][Ii][Pp]review).*"
         }
       ],
       "destination": "/api/og?page=tokenizate"
@@ -21,7 +21,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": "(?i)(facebookexternalhit|facebot|linkedinbot|twitterbot|whatsapp|telegrambot|slackbot|discordbot|pinterest|embedly|skypeuripreview)"
+          "value": ".*(facebookexternalhit|[Ff]acebot|[Ll]inked[Ii]n[Bb]ot|[Tt]witterbot|[Ww]hats[Aa]pp|[Tt]elegram[Bb]ot|[Ss]lackbot|[Dd]iscordbot|[Pp]interest|[Ee]mbedly|[Ss]kype[Uu][Rr][Ii][Pp]review).*"
         }
       ],
       "destination": "/api/og?slug=:slug"
