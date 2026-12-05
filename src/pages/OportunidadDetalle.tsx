@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import LeadForm from "@/components/LeadForm";
+import OpportunityGallery from "@/components/OpportunityGallery";
 import SocialPostButton from "@/components/social/SocialPostButton";
 import NotFound from "@/pages/NotFound";
 import { cn } from "@/lib/utils";
@@ -173,6 +174,11 @@ const OportunidadDetalle = () => {
 
           {opportunity.detail && (
             <div className="mt-10 space-y-6">
+              <OpportunityGallery
+                title={opportunity.title}
+                images={opportunity.detail.gallery}
+                video={opportunity.detail.video}
+              />
               {opportunity.detail.sections.map((section) => (
                 <Section key={section.title} section={section} />
               ))}
