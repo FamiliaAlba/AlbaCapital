@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import LeadForm from "@/components/LeadForm";
 import OpportunityGallery from "@/components/OpportunityGallery";
+import ShareButton from "@/components/ShareButton";
 import SocialPostButton from "@/components/social/SocialPostButton";
 import NotFound from "@/pages/NotFound";
 import { cn } from "@/lib/utils";
@@ -124,7 +125,10 @@ const OportunidadDetalle = () => {
             >
               <ArrowLeft className="h-4 w-4" /> Todas las oportunidades
             </Link>
-            <SocialPostButton opportunityId={opportunity.id} />
+            <div className="flex flex-wrap items-center gap-2">
+              <ShareButton slug={opportunity.slug} title={opportunity.title} />
+              <SocialPostButton opportunityId={opportunity.id} />
+            </div>
           </div>
 
           <div className="mt-6 aspect-[16/8] w-full overflow-hidden rounded-2xl bg-muted">
