@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { Locale } from "@/i18n/types";
-import { fichaUrl, shareLinks } from "@/lib/share";
+import { shareLinks, shareUrl } from "@/lib/share";
 
 const COPY: Record<
   Locale,
@@ -77,7 +77,7 @@ const ShareButton = ({ slug, title, className }: ShareButtonProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const timer = useRef<number>();
 
-  const url = fichaUrl(window.location.origin, slug);
+  const url = shareUrl(window.location.origin, slug);
   const text = `${title} — Alba Capital`;
   const links = shareLinks(url, text);
   const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";

@@ -59,9 +59,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     imageAlt: "Alba Capital",
     type: "website",
   };
+  let found = false;
   try {
     const f = SLUG_RE.test(slug) ? await loadPublicFicha(slug) : null;
     if (f) {
+      found = true;
       card = {
         title: `${f.title} — Alba Capital`,
         description: previewDescription(f),
@@ -74,6 +76,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   } catch {
     /* se usan los valores por defecto */
   }
-  res.setHeader("Cache-Control", "public, s-maxage=600, stale-while-revalidate=3600");
+  // Una tarjeta genérica de reemplazo (ficha aún no publicada o base sin respuesta) casi no se guarda:
+  // si el CDN la retuviera, WhatsApp y Facebook podrían quedarse con ella aunque la ficha ya esté lista.
+  res.setHeader("Cache-Control", found ? "public, s-maxage=600, stale-while-revalidate=3600" : "public, s-maxage=15");
   return res.status(200).send(render(card));
 }

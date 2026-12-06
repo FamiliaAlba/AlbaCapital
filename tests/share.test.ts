@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fichaUrl, shareLinks } from "../src/lib/share";
+import { fichaUrl, SHARE_VERSION, shareLinks, shareUrl } from "../src/lib/share";
 
 describe("enlace público de una ficha", () => {
   it("arma origen + /oportunidades/<slug> y no arrastra barras de más", () => {
@@ -13,6 +13,18 @@ describe("enlace público de una ficha", () => {
 
   it("codifica el slug para que nada se cuele en la dirección", () => {
     expect(fichaUrl("https://x.test", "a/b?c=d#e")).toBe("https://x.test/oportunidades/a%2Fb%3Fc%3Dd%23e");
+  });
+});
+
+describe("enlace que se comparte", () => {
+  it("es la dirección pública más la versión de la vista previa", () => {
+    expect(shareUrl("https://alba-capital.vercel.app/", "campo-el-mangrullo-1000-ha")).toBe(
+      `https://alba-capital.vercel.app/oportunidades/campo-el-mangrullo-1000-ha?v=${SHARE_VERSION}`,
+    );
+  });
+
+  it("sigue codificando el slug", () => {
+    expect(shareUrl("https://x.test", "a/b?c=d#e")).toBe(`https://x.test/oportunidades/a%2Fb%3Fc%3Dd%23e?v=${SHARE_VERSION}`);
   });
 });
 

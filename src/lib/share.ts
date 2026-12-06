@@ -3,6 +3,18 @@ export function fichaUrl(origin: string, slug: string): string {
   return `${origin.replace(/\/+$/, "")}/oportunidades/${encodeURIComponent(slug)}`;
 }
 
+/**
+ * Versión de la vista previa. WhatsApp guarda por dirección lo primero que lee de un enlace: si lo leyó cuando la
+ * ficha todavía no estaba lista, sigue mostrándolo sin imagen. Los enlaces que arma el botón Compartir llevan
+ * `?v=<versión>` para que cuenten como una dirección nueva y se vuelvan a leer. Subir el número fuerza una nueva lectura.
+ */
+export const SHARE_VERSION = "2";
+
+/** Dirección que se comparte (la pública más la versión de la vista previa). La ficha se abre igual: el sitio ignora el parámetro. */
+export function shareUrl(origin: string, slug: string): string {
+  return `${fichaUrl(origin, slug)}?v=${SHARE_VERSION}`;
+}
+
 export interface ShareLinks {
   whatsapp: string;
   email: string;
