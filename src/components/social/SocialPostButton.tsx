@@ -1,7 +1,7 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { Megaphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { useIsSuperadmin } from "./useIsSuperadmin";
 
 const SocialPostEditor = lazy(() => import("./SocialPostEditor"));
 
@@ -10,26 +10,8 @@ const SocialPostEditor = lazy(() => import("./SocialPostEditor"));
  * usa RLS sobre admin_users; el servidor vuelve a verificar rol y sesión en cada acción).
  */
 const SocialPostButton = ({ opportunityId, className }: { opportunityId: string; className?: string }) => {
-  const [allowed, setAllowed] = useState(false);
+  const allowed = useIsSuperadmin();
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const { data } = await supabase.auth.getSession();
-        const uid = data.session?.user.id;
-        if (!uid) return;
-        const { data: row } = await supabase.from("admin_users").select("role").eq("id", uid).eq("role", "superadmin").maybeSingle();
-        if (!cancelled && row) setAllowed(true);
-      } catch {
-        /* sin sesión: no se muestra */
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   if (!allowed) return null;
   return (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCaption, buildHashtags, cleanText, countHashtags, summarize } from "../src/lib/social/captions";
+import { buildCaption, buildHashtags, cleanText, countHashtags, factsLine, summarize } from "../src/lib/social/captions";
 import { checkPieceForNetwork, FORMATS, NETWORK_RULES } from "../src/lib/social/formats";
 import { readJpegSize } from "../src/lib/social/jpeg";
 import { canonicalProjectUrl, displayUrl, withUtm } from "../src/lib/social/utm";
@@ -32,6 +32,21 @@ describe("captions", () => {
     const s = summarize(input.description);
     expect(s).toContain("Tercera");
     expect(s).not.toContain("Cuarta");
+  });
+  it("el pie del feed lleva título, datos de la ficha y un resumen corto de 2 frases", () => {
+    for (const n of ["instagram", "facebook"] as const) {
+      const c = buildCaption(n, input);
+      expect(c).toContain(input.title);
+      expect(c).toContain("Campo ganadero de cría · San Luis");
+      expect(c).toContain("Segunda frase");
+      expect(c).not.toContain("Tercera");
+      expect(c.indexOf("Primera frase")).toBeLessThan(c.indexOf(input.cta));
+    }
+  });
+  it("la línea de datos no repite lo que ya dice el título ni queda vacía", () => {
+    expect(factsLine({ title: "Casa en San Luis", tipo: null, location: "San Luis" })).toBe("");
+    expect(factsLine({ title: "Campo", tipo: "Campo mixto", location: "Mendoza" })).toBe("Campo mixto · Mendoza");
+    expect(buildCaption("facebook", { ...input, tipo: null, location: null }).split("\n")[1]).toBe("");
   });
   it("no agrega cifras ni promesas: solo usa los campos", () => {
     const c = buildCaption("linkedin", { ...input, description: "" });

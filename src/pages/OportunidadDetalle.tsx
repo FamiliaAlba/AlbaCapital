@@ -5,7 +5,6 @@ import { Badge } from "@/components/ui/badge";
 import LeadForm from "@/components/LeadForm";
 import OpportunityGallery from "@/components/OpportunityGallery";
 import ShareButton from "@/components/ShareButton";
-import SocialPostButton from "@/components/social/SocialPostButton";
 import NotFound from "@/pages/NotFound";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -126,8 +125,7 @@ const OportunidadDetalle = () => {
               <ArrowLeft className="h-4 w-4" /> Todas las oportunidades
             </Link>
             <div className="flex flex-wrap items-center gap-2">
-              <ShareButton slug={opportunity.slug} title={opportunity.title} />
-              <SocialPostButton opportunityId={opportunity.id} />
+              <ShareButton slug={opportunity.slug} title={opportunity.title} opportunityId={opportunity.id} />
             </div>
           </div>
 

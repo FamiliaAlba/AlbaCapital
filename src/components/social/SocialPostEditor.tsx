@@ -347,6 +347,11 @@ const SocialPostEditor = ({ opportunityId, open, onOpenChange }: { opportunityId
                     </Button>
                   ))}
                 </div>
+                <p className="text-xs text-muted-foreground">
+                  {format === "story"
+                    ? "En historias el resumen va sobre la imagen, porque no tienen texto aparte."
+                    : "En el feed la imagen es la portada de la ficha y el resumen va en el texto, debajo de la foto."}
+                </p>
                 <div className="flex justify-center rounded-xl bg-muted/50 p-3">
                   <canvas
                     ref={previewRef}

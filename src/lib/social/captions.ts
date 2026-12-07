@@ -57,6 +57,18 @@ export function buildHashtags(input: Pick<CaptionInput, "tipo" | "location">, ma
   return [...out].slice(0, max);
 }
 
+/** Resumen corto para el feed: 2 frases tomadas de la descripción pública (3 en LinkedIn, que admite más texto). */
+const FEED_SUMMARY = { sentences: 2, chars: 300 };
+
+/** Línea de datos con los campos reales de la ficha (tipo y ubicación), sin repetir lo que ya dice el título. */
+export function factsLine(input: Pick<CaptionInput, "title" | "tipo" | "location">): string {
+  const title = cleanText(input.title).toLowerCase();
+  const parts = [input.tipo, input.location]
+    .map((v) => cleanText(v ?? ""))
+    .filter((v) => v && !title.includes(v.toLowerCase()));
+  return parts.join(" · ");
+}
+
 const urlLine = (network: Network, url: string): string => {
   if (NETWORK_RULES[network].linkClickable) return url;
   // Instagram no vuelve clickeables los enlaces de un pie de foto: se muestra como texto plano.
@@ -70,8 +82,9 @@ export function buildCaption(network: Network, input: CaptionInput): string {
   const cta = cleanText(input.cta);
   const hashtags = buildHashtags(input, network === "linkedin" ? 4 : 6).join(" ");
   const tail = `${cta}\n${urlLine(network, input.url)}\n\n${hashtags}`;
-  const head = network === "telegram" ? title : title;
-  let summary = summarize(input.description, network === "telegram" ? 2 : 3);
+  const facts = factsLine(input);
+  const head = facts ? `${title}\n${facts}` : title;
+  let summary = summarize(input.description, network === "linkedin" ? 3 : FEED_SUMMARY.sentences, network === "linkedin" ? 420 : FEED_SUMMARY.chars);
   const compose = (s: string) => [head, s, tail].filter(Boolean).join("\n\n");
   let text = compose(summary);
   while (text.length > limit && summary.length > 0) {
