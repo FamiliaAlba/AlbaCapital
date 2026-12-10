@@ -1,3 +1,4 @@
+import { summarize } from "./captions";
 import { FORMATS } from "./formats";
 import { opportunityFingerprint } from "./hash";
 import type { FormatId, PostContent } from "./types";
@@ -100,6 +101,20 @@ export function renderPiece(content: PostContent, format: FormatId, assets: Comp
   ctx.fillRect(0, 0, W, H);
   drawCover(ctx, assets.photo, W, H, content.focus, content.zoom);
 
+  // Feed (Instagram, Facebook, LinkedIn): la imagen es la portada de la ficha, sin texto encima. El resumen
+  // viaja en el pie de la publicación, justo debajo de la foto. Solo la marca, chica y con contraste.
+  if (format !== "story") {
+    const gl = ctx.createLinearGradient(0, 0, 0, H * 0.22);
+    gl.addColorStop(0, "rgba(10,10,10,0.5)");
+    gl.addColorStop(1, "rgba(10,10,10,0)");
+    ctx.fillStyle = gl;
+    ctx.fillRect(0, 0, W, H * 0.22);
+    const markH = Math.round((wide ? 52 : 72) * (wide ? W / 1200 : u));
+    const markW = (assets.logo.naturalWidth / assets.logo.naturalHeight) * markH;
+    ctx.drawImage(assets.logo, margin, margin, markW, markH);
+    return canvas;
+  }
+
   // Degradado inferior (y leve superior para el logo) que garantiza contraste del texto.
   const g = ctx.createLinearGradient(0, H * (wide ? 0.25 : 0.38), 0, H);
   g.addColorStop(0, "rgba(10,10,10,0)");
@@ -149,11 +164,12 @@ export function renderPiece(content: PostContent, format: FormatId, assets: Comp
 
   // Descripción breve
   const descSize = Math.round((wide ? 24 : 34) * (wide ? W / 1200 : u));
-  const desc = fitText(ctx, content.description, "400", textW, wide ? 2 : format === "story" ? 5 : 4, descSize, Math.round(descSize * 0.75));
+  const shortDescription = summarize(content.description, 2, 200);
+  const desc = fitText(ctx, shortDescription, "400", textW, wide ? 2 : format === "story" ? 5 : 4, descSize, Math.round(descSize * 0.75));
   ctx.fillStyle = "rgba(255,255,255,0.88)";
   ctx.font = `400 ${desc.size}px ${FONT}`;
   const descLH = Math.round(desc.size * 1.4);
-  if (content.description.trim()) {
+  if (shortDescription.trim()) {
     for (let i = desc.lines.length - 1; i >= 0; i--) {
       ctx.fillText(desc.lines[i], margin, y);
       y -= descLH;
